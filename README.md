@@ -1,1 +1,0 @@
-# Lab-05-Cloud-Governance-and-Security-Hardening
