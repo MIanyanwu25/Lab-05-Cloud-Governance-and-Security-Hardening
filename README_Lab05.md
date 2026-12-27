@@ -1,12 +1,11 @@
 # Lab 05: Implementing Governance and Security Hardening
 
-**Author:** Jhante Charles
 **Estimated Time:** 60 to 75 minutes
 **Difficulty:** Beginner
 **Cloud Platform:** Microsoft Azure
 **Framework:** NIST Cybersecurity Framework (CSF)
 **Topics:** RBAC, Azure Policy, Cost Management
-**Walkthrough Video:** [Watch the Loom walkthrough](INSERT_LOOM_LINK)
+**Walkthrough Video:** https://www.loom.com/share/518c8185779045539707e0339697671b
 
 ---
 
@@ -33,37 +32,8 @@ The whole lab is organized around the NIST Cybersecurity Framework, so every pha
 - Cleaning up the resource group and the test user
 
 ## Architecture
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/35343e13-5d8c-4607-a898-f62ca0b14022" />
 
-```
-┌─────────────────────────────── Azure Subscription ───────────────────────────────┐
-│                                                                                  │
-│  ┌──────────────────┐        ┌───────────────────────────┐                       │
-│  │ Cloud Admin (me) │ create │ Microsoft Entra ID        │                       │
-│  │ Owner role       │───────▶│ junior-dev-[yourname]     │                       │
-│  └──────────────────┘        └───────────────────────────┘                       │
-│          │                                  │                                    │
-│          │ assigns Reader role              │ signs in                           │
-│          │ assigns policy                   ▼                                    │
-│          │                   ┌──────────────────────────────────────────┐        │
-│          └──────────────────▶│ rg-lab05-gov-[yourname]                  │        │
-│                              │                                          │        │
-│                              │  RBAC: Reader for Junior Developer       │        │
-│                              │  Policy: Restrict-VM-Sizes (Deny)        │        │
-│                              │                                          │        │
-│                              │  VM deployment attempt                   │        │
-│                              │    Standard_B1s    -> ALLOWED            │        │
-│                              │    Standard_D2s_v3 -> BLOCKED            │        │
-│                              └──────────────────────────────────────────┘        │
-│                                                                                  │
-│  ┌────────────────────────────────────────────────────────────────────────┐      │
-│  │ Cost Management: Monthly-Lab-Budget ($50)                              │      │
-│  │   Alert at 80% actual spend   |   Alert at 100% forecasted spend       │      │
-│  │   Notifies by email. Does NOT stop or delete anything.                 │      │
-│  └────────────────────────────────────────────────────────────────────────┘      │
-└──────────────────────────────────────────────────────────────────────────────────┘
-```
-
-The arrows show the direction of control. The admin creates the user, assigns the role and applies the policy. The junior developer can only view, and when they try to create a resource Azure blocks it. The budget alert runs on its own and fires automatically when a threshold is crossed.
 
 ## How This Lab Maps to the NIST Cybersecurity Framework
 
@@ -249,22 +219,6 @@ I built every control by clicking through the portal. That works, but settings t
 
 Terraform can manage role assignments, policy assignments and budgets. Next time I would put all three in version control so every change to who can do what, what is allowed and when alerts fire shows up as a reviewable diff.
 
-## Repository Structure
-
-```
-.
-├── README.md
-├── Lab05-Governance-Security-SOP.pdf
-├── architecture/
-│   └── lab05-architecture.png
-└── screenshots/
-    └── (add your lab screenshots here)
-```
-
-### A Note on Screenshots
-
-Portal screenshots can expose your tenant name, subscription ID and email address. Blur or crop those before committing anything to a public repository.
-
 ## About This Series
 
 This lab is part of a structured series I am working through to build the skills of a cloud engineer. Each lab focuses on a skill the role depends on, and I document every one so others on a similar path can follow along.
@@ -273,4 +227,4 @@ Feedback is welcome. If you spot something I should be doing better, open an iss
 
 ---
 
-*Lab 05 | Implementing Governance and Security Hardening | Author: Jhante Charles*
+*Lab 05 | Implementing Governance and Security Hardening | 
